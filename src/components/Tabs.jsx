@@ -5,23 +5,26 @@ const Tabs = ({ tabs }) => {
 
   return (
     <div className="w-full">
-      <div className="flex space-x-1 border-b border-border bg-card p-1 rounded-t-xl">
+      <div className="flex space-x-6 border-b border-[#1a1a1a] px-2">
         {tabs.map((tab, index) => (
           <button
             key={index}
             onClick={() => setActiveTab(index)}
             className={`
-              flex-1 py-2.5 px-4 text-sm font-medium rounded-lg transition-all duration-300
+              relative py-3 px-1 text-[13px] font-medium tracking-[0.02em] transition-all duration-[250ms] outline-none
               ${activeTab === index 
-                ? 'bg-background text-white shadow-sm ring-1 ring-border' 
-                : 'text-gray-400 hover:text-gray-200 hover:bg-white/5'}
+                ? 'text-white' 
+                : 'text-[#666666] hover:text-[#999999]'}
             `}
           >
             {tab.label}
+            {activeTab === index && (
+              <span className="absolute bottom-[-1px] left-0 w-full h-[1px] bg-white shadow-[0_0_8px_rgba(255,255,255,0.4)]"></span>
+            )}
           </button>
         ))}
       </div>
-      <div className="bg-background border border-t-0 border-border rounded-b-xl overflow-hidden transition-opacity duration-300">
+      <div className="mt-6 animate-in fade-in duration-[300ms]">
         {tabs[activeTab].content}
       </div>
     </div>

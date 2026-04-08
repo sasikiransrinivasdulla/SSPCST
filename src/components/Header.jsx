@@ -1,3 +1,6 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+
 const Header = () => {
   return (
     <header className="bg-background pt-12 pb-10 mb-10 z-50 transition-all duration-300">

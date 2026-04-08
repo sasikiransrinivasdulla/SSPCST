@@ -19,25 +19,43 @@ const PLACEHOLDER_EXPERIMENTS = [
   { id: '15', title: 'Real-Time Clock' },
 ];
 
+const SPECIAL_ADDONS = [
+  { id: '16', title: 'Count Files in Directory' },
+  { id: '17', title: 'Reverse File Content' },
+];
+
 const Home = () => {
   return (
-    <div className="space-y-16 animate-in fade-in duration-500 pb-20">
-      <section className="text-center py-20">
-        <h2 className="text-3xl sm:text-4xl font-light text-white tracking-[0.2em] uppercase mb-3">
+    <div className="space-y-4 animate-in fade-in duration-[400ms] pb-24">
+      <section className="text-center py-16">
+        <h2 className="text-[28px] sm:text-[32px] font-normal text-white tracking-[0.2em] uppercase leading-tight">
           System Programming
         </h2>
-        <p className="text-[#888888] tracking-[0.3em] uppercase text-xs">
-          Lab Assist
-        </p>
       </section>
 
       <section>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
           {PLACEHOLDER_EXPERIMENTS.map((exp, index) => (
             <ExperimentCard
               key={exp.id}
               id={exp.id}
               index={index + 1}
+              title={exp.title}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="pt-20">
+        <h3 className="text-[14px] font-medium text-[#7a7a7a] mb-10 tracking-[0.1em] uppercase text-center md:text-left">
+          Special Add-ons
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+          {SPECIAL_ADDONS.map((exp, index) => (
+            <ExperimentCard
+              key={exp.id}
+              id={exp.id}
+              index={"Bonus"}
               title={exp.title}
             />
           ))}

@@ -275,6 +275,22 @@ esac`,
       filename: "time.c",
       output: `Current Time: Wed Apr 10 10:30:00 2026\nCurrent Time: Wed Apr 10 10:31:00 2026`,
       explanation: `Save:\nnano time.c\n\nCompile:\ngcc time.c -o time\n\nRun:\n./time`
+    },
+    '16': {
+      title: "Count Files in Directory",
+      code: `#!/bin/bash\n\n# Check argument\nif [ $# -ne 1 ]; then\n    echo "Usage: $0 directory"\n    exit 1\nfi\n\n# Check directory exists\nif [ ! -d "$1" ]; then\n    echo "Directory not found"\n    exit 1\nfi\n\ncount=0\n\nfor file in "$1"/*\ndo\n    if [ -f "$file" ]; then\n        count=$((count + 1))\n    fi\ndone\n\necho "Number of files: $count"`,
+      language: "bash",
+      filename: "count_files.sh",
+      output: `Number of files: 5`,
+      explanation: `Save:\nnano count_files.sh\n\nRun:\nchmod +x count_files.sh\n./count_files.sh mydir`
+    },
+    '17': {
+      title: "Reverse File Content",
+      code: `#!/bin/bash\n\n# Check argument\nif [ $# -ne 1 ]; then\n    echo "Usage: $0 filename"\n    exit 1\nfi\n\n# Check file exists\nif [ ! -f "$1" ]; then\n    echo "File not found"\n    exit 1\nfi\n\n# Reverse content\nrev "$1"`,
+      language: "bash",
+      filename: "reverse.sh",
+      output: `olleH\ndlroW`,
+      explanation: `Save:\nnano reverse.sh\n\nRun:\nchmod +x reverse.sh\n./reverse.sh file.txt`
     }
   };
 
@@ -307,7 +323,7 @@ esac`,
       {
         label: "Output",
         content: (
-          <div className="p-6 bg-[#0f0f0f] rounded-b-xl min-h-[300px] flex items-start justify-start text-gray-400 font-mono text-sm whitespace-pre-wrap leading-relaxed">
+          <div className="p-6 bg-[#0a0a0a] min-h-[300px] flex items-start justify-start text-[#7a7a7a] font-mono text-[13px] leading-[1.6] whitespace-pre-wrap">
             {data.output || '// Execution output will appear here'}
           </div>
         )
@@ -315,7 +331,7 @@ esac`,
       {
         label: "Explanation",
         content: (
-          <div className="p-6 bg-[#0f0f0f] rounded-b-xl min-h-[300px] text-[#888888] font-mono text-sm whitespace-pre-wrap leading-relaxed">
+          <div className="p-6 bg-[#0a0a0a] min-h-[300px] text-[#7a7a7a] font-mono text-[13px] leading-[1.6] whitespace-pre-wrap">
             {data.explanation || '// Explanation will appear here'}
           </div>
         )
@@ -326,8 +342,7 @@ esac`,
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
-      
+    <div className="max-w-[800px] mx-auto pb-20 animate-in fade-in slide-in-from-bottom-4 duration-500">
       {/* Header Area */}
       <div className="mb-12">
         <Link 
@@ -341,18 +356,18 @@ esac`,
       </div>
 
       {/* Main Content Area */}
-      <div className="space-y-12">
+      <div className="space-y-10">
         {experimentData.sections ? (
           experimentData.sections.map((section, idx) => (
-            <section key={idx} className="bg-card rounded-2xl border border-border p-4 shadow-sm">
-              <h2 className="text-sm font-mono text-[#888888] mb-6 tracking-widest px-4 pt-2">
+            <section key={idx} className="bg-[#0a0a0a] rounded-[20px] border border-[#1a1a1a] p-6 shadow-sm">
+              <h2 className="text-[13px] font-medium text-[#7a7a7a] mb-6 tracking-[0.05em] uppercase">
                 {section.subtitle}
               </h2>
               {renderExperimentContent(section)}
             </section>
           ))
         ) : (
-          <section className="bg-card rounded-2xl border border-border p-4 shadow-sm">
+          <section className="bg-[#0a0a0a] rounded-[20px] border border-[#1a1a1a] p-6 shadow-sm">
             {renderExperimentContent(experimentData)}
           </section>
         )}
